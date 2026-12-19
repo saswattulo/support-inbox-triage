@@ -21,7 +21,7 @@ jobs:
       - name: Collect the static demo and invented sample data only
         run: |
           mkdir site
-          cp index.html app.js triage.js client-inbox.json results.json demo.json demo.webm site/
+          cp index.html app.js triage.js client-inbox.json results.json outbox.json demo.json demo.webm site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

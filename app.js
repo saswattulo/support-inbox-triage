@@ -10,7 +10,7 @@ function add(parent, tag, value, cls = '') {
 const RANK = {critical: 0, high: 1, medium: 2, low: 3}
 const cap = text => text.charAt(0).toUpperCase() + text.slice(1)
 // Join the pipeline output (results.json) with the original messages and ticket snapshot.
-function fromPipeline(inbox, results) {
+function fromPipeline(inbox, results, outbox = {auto: [], compose: {}}) {
   const snapshot = new Map((inbox.open_tickets_export?.tickets || []).map(t => [t.ticket, t]))
   const messages = inbox.inbox.map(m => ({sender: '', subject: m.subject, body: m.body, received: m.received}))
   if (results.length !== messages.length || results.some((r, i) => r.id !== inbox.inbox[i].id)) {
@@ -24,7 +24,9 @@ function fromPipeline(inbox, results) {
       urgent: r.risk === 'critical' || r.risk === 'high',
       subject: messages[r.row - 1].subject,
       match: 'Ticket match: ' + r.matchState + (r.reference ? ' (' + r.reference + ')' : ''),
-      ticket: t ? {id: t.ticket, status: t.status} : null
+      ticket: t ? {id: t.ticket, status: t.status} : null,
+      autoReply: outbox.auto.find(m => m.id === r.id) || null,
+      compose: outbox.compose[r.id] || null
     }
   })
   return {rows, messages, pipeline: true}
@@ -44,6 +46,7 @@ function start(data, name, prebuilt) {
   $('#dataset').textContent = name
   $('#notice').textContent = ''
   const reviews = new Map()
+  const sent = new Map()
   const filters = {
     All: () => true,
     Immediate: r => r.urgent,
@@ -92,7 +95,7 @@ function start(data, name, prebuilt) {
     const r = selected, msg = messages[r.row - 1], saved = reviews.get(r.row)
     add(detail, 'em', r.priority + (pipeline ? ' · ' + r.queue : ''), r.urgent ? 'urgent' : '')
     add(detail, 'h2', r.subject || '(No subject)')
-    add(detail, 'p', pipeline ? 'Received ' + msg.received + ' · sender not in export' : msg.sender || 'Unknown sender')
+    add(detail, 'p', pipeline ? 'Received ' + msg.received + ' · ' + (r.autoReply?.to || r.compose?.to || 'sender not in export') : msg.sender || 'Unknown sender')
     add(detail, 'div', msg.body || 'Body unavailable', 'body')
     const panel = add(detail, 'div', '', 'panel')
     add(panel, 'strong', r.action)
@@ -113,13 +116,50 @@ function start(data, name, prebuilt) {
       if (r.issues.length) add(panel, 'p', 'Data issues: ' + r.issues.join(', '))
       const box = add(detail, 'div', '', 'panel')
       add(box, 'strong', r.draft ? 'Proposed acknowledgment (' + r.draftSource + ')' : 'No draft: ' + r.replyReason)
-      if (r.draft) {
+      if (r.autoReply) {
+        add(box, 'p', 'Sent automatically to ' + r.autoReply.to + ' (simulated, nothing left this tab)')
+        add(box, 'div', 'Subject: ' + r.autoReply.subject + '\n\n' + r.autoReply.body, 'body')
+      } else if (r.draft) {
         add(box, 'label', 'Edit before any use').htmlFor = 'draft'
         draftBox = add(box, 'textarea', '')
         draftBox.id = 'draft'
         draftBox.rows = 4
         draftBox.value = saved?.draft ?? r.draft
         add(box, 'small', 'Sending is disabled. This text goes nowhere unless a person copies it.')
+      }
+      const reply = sent.get(r.row)
+      if (r.compose || reply) {
+        const form = add(detail, 'div', '', 'panel')
+        add(form, 'strong', reply ? 'Reply sent (simulated)' : 'Reply to this critical message')
+        if (reply) {
+          add(form, 'p', 'To ' + reply.to)
+          add(form, 'div', 'Subject: ' + reply.subject + '\n\n' + reply.body, 'body')
+        } else {
+          add(form, 'p', 'Edit the text, then send. A person triggers this. Nothing is sent automatically.')
+          add(form, 'label', 'To').htmlFor = 'reply-to'
+          const to = add(form, 'input', '')
+          to.id = 'reply-to'
+          to.value = r.compose.to
+          to.readOnly = true
+          add(form, 'label', 'Subject').htmlFor = 'reply-subject'
+          const subject = add(form, 'input', '')
+          subject.id = 'reply-subject'
+          subject.value = r.compose.subject
+          add(form, 'label', 'Body').htmlFor = 'reply-body'
+          const body = add(form, 'textarea', '')
+          body.id = 'reply-body'
+          body.rows = 8
+          body.value = r.compose.body
+          const send = add(form, 'button', 'Send reply (simulated)', 'primary')
+          send.id = 'send-reply'
+          send.onclick = () => {
+            if (!subject.value.trim() || !body.value.trim()) return alert('Add a subject and a body first.')
+            if (!confirm('Send this reply to ' + to.value + '? This is a simulated send to a dummy address.')) return
+            sent.set(r.row, {to: to.value, subject: subject.value, body: body.value})
+            $('#notice').textContent = 'Simulated reply sent for ' + r.id + '. '
+            render()
+          }
+        }
       }
     }
     add(detail, 'label', 'Reviewer decision').htmlFor = 'decision'
@@ -141,7 +181,7 @@ function start(data, name, prebuilt) {
   }
   $('#query').oninput = render
   $('#download').onclick = () => {
-    const output = rows.map(r => ({...r, review:reviews.get(r.row) || null}))
+    const output = rows.map(r => ({...r, review:reviews.get(r.row) || null, sentReply:sent.get(r.row) || null}))
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}))
     link.download = 'reviews.json'
@@ -166,10 +206,10 @@ file.onchange = async () => {
 }
 async function boot() {
   try {
-    const [inboxResponse, resultsResponse] = await Promise.all([fetch('./client-inbox.json'), fetch('./results.json')])
-    if (!inboxResponse.ok || !resultsResponse.ok) throw Error()
+    const [inboxResponse, resultsResponse, outboxResponse] = await Promise.all([fetch('./client-inbox.json'), fetch('./results.json'), fetch('./outbox.json')])
+    if (!inboxResponse.ok || !resultsResponse.ok || !outboxResponse.ok) throw Error()
     const inbox = await inboxResponse.json()
-    start(null, 'Kelvin sample · 24 invented messages · pipeline results', fromPipeline(inbox, await resultsResponse.json()))
+    start(null, 'Kelvin sample · 24 invented messages · pipeline results', fromPipeline(inbox, await resultsResponse.json(), await outboxResponse.json()))
   } catch {
     start({"tickets":[{"id":"SR-401","customer_email":"maya@example.com","status":"Scheduled"},{"id":"SR-402","customer_email":"luis@example.com","status":"Open"}],"emails":[{"id":"D01","from":"luis@example.com","subject":"Outage at our shop · SR-402","body":"We’ve lost service again. Is someone available to help?"},{"id":"D02","from":"maya@example.com","subject":"Visit time for SR-401","body":"Can you confirm when the technician will arrive?"},{"id":"D03","from":"lee@example.com","subject":"Could I get an update on SR-401?","body":"I’m helping my neighbour. Can you send me their booking details?"},{"id":"D04","from":"sam@example.com","subject":"Charged twice","body":"I need a refund for the duplicate charge."},{"id":"D05","from":"maya@example.com","subject":"Two requests","body":"Which one is still open, SR-401 or SR-402?"}]},'Synthetic demo · Client sample unavailable')
   }

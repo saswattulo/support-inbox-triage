@@ -1,0 +1,66 @@
+{
+  "auto": [
+    {
+      "id": "m05",
+      "kind": "auto",
+      "to": "m05@customers.kelvin-sample.test",
+      "subject": "Re: Status of my service request",
+      "body": "Thanks for getting in touch about your service request. Before we share any details, we need to verify your identity and check the latest service record.\n\nKelvin Support (automated acknowledgment)",
+      "draftSource": "template",
+      "simulated": true
+    },
+    {
+      "id": "m09",
+      "kind": "auto",
+      "to": "m09@customers.kelvin-sample.test",
+      "subject": "Re: When will my service happen",
+      "body": "Thanks for getting in touch about your service request. We need to verify your identity and check with the service team before confirming a visit time.\n\nKelvin Support (automated acknowledgment)",
+      "draftSource": "template",
+      "simulated": true
+    },
+    {
+      "id": "m10",
+      "kind": "auto",
+      "to": "m10@customers.kelvin-sample.test",
+      "subject": "Re: Status",
+      "body": "Thanks for getting in touch about your service request. Before we share any details, we need to verify your identity and check the latest service record.\n\nKelvin Support (automated acknowledgment)",
+      "draftSource": "template",
+      "simulated": true
+    },
+    {
+      "id": "m17",
+      "kind": "auto",
+      "to": "m17@customers.kelvin-sample.test",
+      "subject": "Re: Technician visit",
+      "body": "Thanks for getting in touch about your service request. We need to verify your identity and check with the service team before confirming a visit time.\n\nKelvin Support (automated acknowledgment)",
+      "draftSource": "template",
+      "simulated": true
+    },
+    {
+      "id": "m19",
+      "kind": "auto",
+      "to": "m19@customers.kelvin-sample.test",
+      "subject": "Re: Status",
+      "body": "Thanks for getting in touch about your service request. Before we share any details, we need to verify your identity and check the latest service record.\n\nKelvin Support (automated acknowledgment)",
+      "draftSource": "template",
+      "simulated": true
+    },
+    {
+      "id": "m24",
+      "kind": "auto",
+      "to": "m24@customers.kelvin-sample.test",
+      "subject": "Re: service request",
+      "body": "Apni service request ke baare mein likhne ke liye dhanyavaad. Visit ka time batane se pehle humein aapki pehchaan verify karke schedule check karna hoga.\n\nKelvin Support (automated acknowledgment)",
+      "draftSource": "template",
+      "simulated": true
+    }
+  ],
+  "skipped": [],
+  "compose": {
+    "m11": {
+      "to": "m11@customers.kelvin-sample.test",
+      "subject": "Re: Burning smell from the microwave",
+      "body": "Hello,\n\nThank you for reporting this. For your safety, please stop using the appliance and keep it unplugged until our team has looked at it.\nA member of our safety team will contact you as soon as possible.\n\nKelvin Support"
+    }
+  }
+}

@@ -21,3 +21,7 @@ jobs:
         run: |
           node triage.js client-inbox.json > actual.json
           diff -u results.json actual.json
+      - name: Reproduce simulated replies
+        run: |
+          node reply.js client-inbox.json > actual.json
+          diff -u outbox.json actual.json

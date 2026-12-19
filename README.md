@@ -76,6 +76,20 @@ node triage.js client-inbox.json --openai
 
 Both flags are opt-in and mutually exclusive. Check `draftSource` and stderr for fallback warnings. Stop the local server after testing. The model files and API key are unnecessary for the default command or tests.
 
+## Simulated replies
+
+```sh
+node reply.js client-inbox.json > outbox.json
+```
+
+This stage uses dummy sender addresses from [dummy-senders.json](dummy-senders.json) (`@customers.kelvin-sample.test`). The [mailer](mailer.js) is a simulated transport. It opens no connection, refuses any address outside `.test`, rejects blank replies and refuses a second reply to the same message. [outbox.json](outbox.json) records the result.
+
+- **Less critical messages.** The six low-risk acknowledgments are sent automatically through the simulated transport. Today the text is the approved template. A model can supply it later through the existing `--local` or `--openai` drafting path, with the same phrase validation.
+- **Critical messages.** Nothing is sent automatically. The dashboard shows an editable subject and body, prefilled from a fixed safety template, and a **Send reply (simulated)** button. A person must click it and confirm. The send is recorded in the export as `sentReply`.
+- **Everything else** (high, medium, repeat contacts, mixed requests) stays with an agent.
+
+`results.json` still says `autoSend: false` because the drafting stage never sends. Only this stage does, and only to dummy addresses. Before any real address is allowed, add the controls in [PLAN.md](PLAN.md): a durable send ledger, loop and out-of-office checks, verified requesters, an owner and an off switch.
+
 ## Validate the inbox and find service tickets
 
 To run just the matching step, use the following command.
