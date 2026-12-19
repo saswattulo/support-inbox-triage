@@ -1,6 +1,6 @@
 # Support inbox triage
 
-[Evaluation and weekly costs](EVALUATION.md) · [Five-message demo](https://raw.githack.com/saswattulo/support-inbox-triage/main/index.html) · [Client note](CLIENT.md) · [Implementation plan](PLAN.md) · [Architecture](ARCHITECTURE.md) · [Test runs](https://github.com/saswattulo/support-inbox-triage/actions)
+[Evaluation and weekly costs](EVALUATION.md) · [Live demo](https://saswattulo.github.io/support-inbox-triage/) · [Client note](CLIENT.md) · [Implementation plan](PLAN.md) · [Architecture](ARCHITECTURE.md) · [Test runs](https://github.com/saswattulo/support-inbox-triage/actions)
 
 ## Assess the 24-message inbox
 
@@ -109,11 +109,11 @@ By default the dashboard loads [client-inbox.json](client-inbox.json) and [resul
 
 ### Try it
 
-1. Open the preview or run `python3 -m http.server 9000 --bind 127.0.0.1` in this folder and visit http://127.0.0.1:9000.
+1. Open the [live demo](https://saswattulo.github.io/support-inbox-triage/) or run `python3 -m http.server 9000 --bind 127.0.0.1` in this folder and visit http://127.0.0.1:9000.
 2. Check the outage first. Compare the two messages referencing SR-401. Only the matching contact sees a linked record in the agent view.
 3. Choose a decision, add a correction, then **Save review & next**. Export results before refreshing. The export includes every row and keeps the original suggestion alongside any reviewer decision. Unsaved edits are lost when switching rows.
 
-The public preview uses a third-party development host and may be cached or rate limited. Use invented examples only. For private data work locally, keep files outside Git, and protect exported results. The app reads imports in the browser. It has no account system or shared storage.
+The public demo is served by GitHub Pages and publishes only the invented sample files. Use invented examples only. For private data work locally, keep files outside Git, and protect exported results. The app reads imports in the browser. It has no account system or shared storage.
 
 ### Run the demo rules from the terminal
 

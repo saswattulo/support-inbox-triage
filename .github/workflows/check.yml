@@ -21,7 +21,3 @@ jobs:
         run: |
           node triage.js client-inbox.json > actual.json
           diff -u results.json actual.json
-      - name: Check published preview
-        run: |
-          curl --fail --silent --show-error --location --retry 2 "https://raw.githack.com/saswattulo/support-inbox-triage/$GITHUB_SHA/index.html" > preview.html
-          grep -q 'Inbox review' preview.html
