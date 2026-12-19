@@ -52,10 +52,16 @@ function triage(messages,tickets){
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = {normalize,triage}
+  const {processInbox} = require('./assessment')
+  module.exports = {normalize, triage, processInbox}
   if (require.main === module) {
-    const input = JSON.parse(require('node:fs').readFileSync(process.argv[2] || 'client-inbox.json','utf8'))
-    const {messages,tickets} = normalize(input)
-    console.log(JSON.stringify(triage(messages,tickets),null,2))
+    require('./run-cli').runCli(input => {
+      // Preserve the separate demo format for existing users.
+      if (input?.emails && !('inbox' in input) && !('open_tickets_export' in input)) {
+        const {messages, tickets} = normalize(input)
+        return triage(messages, tickets)
+      }
+      return processInbox(input)
+    })
   }
 }

@@ -1,0 +1,504 @@
+[
+  {
+    "row": 1,
+    "id": "m01",
+    "reference": "SR-40112",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 2,
+    "id": "m02",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing",
+    "category": "refund",
+    "intents": [
+      "refund"
+    ],
+    "risk": "medium",
+    "queue": "Returns and refunds",
+    "reason": "Refunds and charges require payment records outside the service export.",
+    "action": "Verify the order, return and payment records before discussing a refund or timeline.",
+    "flags": [
+      "Sensitive request"
+    ]
+  },
+  {
+    "row": 3,
+    "id": "m03",
+    "reference": "SR-39877",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "complaint",
+    "intents": [
+      "complaint"
+    ],
+    "risk": "high",
+    "queue": "Service supervisor",
+    "reason": "Dissatisfaction, repeat service failure or dispute.",
+    "action": "Escalate to a supervisor to review the service history and arrange a personal follow-up.",
+    "flags": [
+      "Sensitive request"
+    ]
+  },
+  {
+    "row": 4,
+    "id": "m04",
+    "reference": "SR-40130",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 5,
+    "id": "m05",
+    "reference": "SR-40087",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 6,
+    "id": "m06",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing",
+    "category": "vendor_invoice",
+    "intents": [
+      "vendor_invoice"
+    ],
+    "risk": "medium",
+    "queue": "Accounts payable",
+    "reason": "Likely supplier payment correspondence.",
+    "action": "Request independent invoice verification. Suppress customer support replies.",
+    "flags": []
+  },
+  {
+    "row": 7,
+    "id": "m07",
+    "reference": "SR-40112",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 8,
+    "id": "m08",
+    "reference": "SR-40141",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "sensitive_documents",
+    "intents": [
+      "sensitive_documents"
+    ],
+    "risk": "high",
+    "queue": "Privacy review",
+    "reason": "Possible identity document or confidential data.",
+    "action": "Restrict access and use the secure document process. Do not forward or repeat personal data.",
+    "flags": [
+      "Sensitive request"
+    ]
+  },
+  {
+    "row": 9,
+    "id": "m09",
+    "reference": "SR-40155",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 10,
+    "id": "m10",
+    "reference": "SR-40102",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 11,
+    "id": "m11",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing",
+    "category": "safety",
+    "intents": [
+      "safety"
+    ],
+    "risk": "critical",
+    "queue": "Product safety",
+    "reason": "Possible appliance hazard or injury.",
+    "action": "Escalate immediately to the safety lead. Follow the emergency process and avoid automated troubleshooting.",
+    "flags": [
+      "Check immediately"
+    ]
+  },
+  {
+    "row": 12,
+    "id": "m12",
+    "reference": "SR-40099",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 13,
+    "id": "m13",
+    "reference": "SR-40126",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "cancellation",
+    "intents": [
+      "cancellation"
+    ],
+    "risk": "high",
+    "queue": "Dispatch",
+    "reason": "Possible request to cancel service.",
+    "action": "Verify identity, intent and dispatch status before any change. Do not confirm cancellation.",
+    "flags": [
+      "Sensitive request"
+    ]
+  },
+  {
+    "row": 14,
+    "id": "m14",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "invalid",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "medium",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Ask for the complete service reference. Do not guess the missing digits.",
+    "flags": [
+      "Service reference needs verification."
+    ]
+  },
+  {
+    "row": 15,
+    "id": "m15",
+    "reference": "SR-40112",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "complaint",
+    "intents": [
+      "complaint",
+      "service_status"
+    ],
+    "risk": "high",
+    "queue": "Service supervisor",
+    "reason": "Dissatisfaction, repeat service failure or dispute.",
+    "action": "Escalate to a supervisor to review the service history and arrange a personal follow-up.",
+    "flags": [
+      "Sensitive request",
+      "Enquiry about service progress or the timing of a visit."
+    ]
+  },
+  {
+    "row": 16,
+    "id": "m16",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing",
+    "category": "sales",
+    "intents": [
+      "sales"
+    ],
+    "risk": "low",
+    "queue": "Business enquiries",
+    "reason": "Likely unsolicited business proposal.",
+    "action": "Set aside for business review. Suppress customer support replies.",
+    "flags": []
+  },
+  {
+    "row": 17,
+    "id": "m17",
+    "reference": "SR-40144",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 18,
+    "id": "m18",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing",
+    "category": "refund",
+    "intents": [
+      "refund"
+    ],
+    "risk": "medium",
+    "queue": "Returns and refunds",
+    "reason": "Refunds and charges require payment records outside the service export.",
+    "action": "Verify the order, return and payment records before discussing a refund or timeline.",
+    "flags": [
+      "Sensitive request"
+    ]
+  },
+  {
+    "row": 19,
+    "id": "m19",
+    "reference": "SR-40118",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 20,
+    "id": "m20",
+    "reference": "SR-40093",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "misconduct",
+    "intents": [
+      "misconduct"
+    ],
+    "risk": "high",
+    "queue": "Service supervisor",
+    "reason": "Possible staff misconduct or improper payment request.",
+    "action": "Escalate privately to a supervisor to investigate the conduct and any payment allegation.",
+    "flags": [
+      "Sensitive request"
+    ]
+  },
+  {
+    "row": 21,
+    "id": "m21",
+    "reference": "SR-40160",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "unknown",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "medium",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Check the live service system before drawing conclusions from the export.",
+    "flags": [
+      "Service reference needs verification."
+    ]
+  },
+  {
+    "row": 22,
+    "id": "m22",
+    "reference": "SR-40099",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  },
+  {
+    "row": 23,
+    "id": "m23",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing",
+    "category": "new_booking",
+    "intents": [
+      "new_booking"
+    ],
+    "risk": "medium",
+    "queue": "Bookings",
+    "reason": "Request for a new service or installation.",
+    "action": "Check eligibility and the booking process before offering any appointment.",
+    "flags": []
+  },
+  {
+    "row": 24,
+    "id": "m24",
+    "reference": "SR-40133",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact",
+    "category": "service_status",
+    "intents": [
+      "service_status"
+    ],
+    "risk": "low",
+    "queue": "Service desk",
+    "reason": "Enquiry about service progress or the timing of a visit.",
+    "action": "Verify the requester and current dispatch record before sharing details.",
+    "flags": []
+  }
+]

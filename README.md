@@ -2,13 +2,37 @@
 
 [Open the interactive preview](https://raw.githack.com/saswattulo/support-inbox-triage/main/index.html) · [Client note](CLIENT.md) · [Implementation plan](PLAN.md) · [Test runs](https://github.com/saswattulo/support-inbox-triage/actions)
 
-## Phase 1 · Validate the inbox and find service tickets
+## Assess the 24-message inbox
 
-Run with Node.js 20 or newer. All processing is local. No dependencies, model calls or email sending.
+[Review every result](results.json) or reproduce the report with Node.js 20 or newer.
+
+```sh
+node triage.js client-inbox.json
+node --test
+```
+
+This local command suggests which team should review each message and why. It makes no model or network calls. It cannot send email, transfer a case or change a ticket. The dashboard is still a separate demo.
+
+| Review risk | Count | What the team should check |
+| --- | ---: | --- |
+| Critical | 1 | m11 reports a burning microwave. Contact the safety lead immediately, even without a service number. |
+| High | 5 | Investigate complaints m03 and m15, protect the identity document in m08, verify the cancellation request in m13 and investigate the cash allegation in m20. |
+| Medium | 6 | Verify two refunds, a supplier invoice, two unresolved service references and an installation request. |
+| Low | 12 | Review 11 routine service enquiries and one sales proposal. No requester has been verified. |
+
+### How to read the report
+
+- **Intent.** [The classifier](classifier.js) checks the subject and body for English and selected Hinglish phrases. The highest risk sets the primary category. Ties follow rule order. All detected categories remain in `intents`. For example, m15 includes both a complaint and a request for an update.
+- **Risk.** [The assessment step](assessment.js) combines those signals with the ticket match. Unresolved service requests, mixed sales and service messages, and unknown intent require at least medium review. A contact conflict raises risk to at least high. A missing or conflicting reference cannot downgrade a safety warning.
+- **Human decision.** Read `reason`, `flags`, `queue` and `action` together. They use fixed text and suggest a next step. `risk` describes the review priority. It gives no permission to share information or send a reply.
+- **Limits.** A keyword rule can overreact to quoted or negated text and miss indirect descriptions, spellings and other languages. It cannot inspect attachments. Tests check the 24 examples and additional cases. They do not estimate performance on future mail. Review every message.
+
+## Validate the inbox and find service tickets
+
+To run just the matching step, use the following command.
 
 ```sh
 node matching.js client-inbox.json
-node --test
 ```
 
 [See all 24 results](matches.json) or run `node matching.js path/to/client-inbox.json > my-matches.json` on the original file. The [sample](client-inbox.json) contains the invented inbox and export. We replaced the phone and Aadhaar numbers with placeholders and omitted the client brief. Both files produce identical matches.

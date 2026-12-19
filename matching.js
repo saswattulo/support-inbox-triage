@@ -119,17 +119,4 @@ function matchInbox(data) {
 
 module.exports = {matchInbox}
 
-if (require.main === module) {
-  const fs = require('node:fs')
-  const filename = process.argv[2] ?? require('node:path').join(__dirname, 'client-inbox.json')
-  try {
-    const data = JSON.parse(fs.readFileSync(filename, 'utf8'))
-    console.log(JSON.stringify(matchInbox(data), null, 2))
-  } catch (error) {
-    // Parser diagnostics can quote a sensitive fragment of the source.
-    const reason = error instanceof SyntaxError ? 'Invalid JSON'
-      : error instanceof TypeError ? error.message : 'Cannot read input file'
-    console.error('Matching failed. ' + reason)
-    process.exitCode = 1
-  }
-}
+if (require.main === module) require('./run-cli').runCli(matchInbox, 'Matching')
