@@ -1,16 +1,9 @@
 {
   "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
   "runtime": "llama.cpp b13523",
-  "requests": 4,
+  "requests": 3,
   "messages": 24,
   "drafts": [
-    {
-      "id": "m04",
-      "draft": "Maaf kijiye, aapko update ke liye intezaar karna pada. Visit ka time batane se pehle humein aapki pehchaan verify karke schedule check karna hoga.",
-      "draftSource": "llm",
-      "requiresApproval": true,
-      "autoSend": false
-    },
     {
       "id": "m05",
       "draft": "Thanks for getting in touch about your service request. Before we share any details, we need to verify your identity and check the latest service record.",

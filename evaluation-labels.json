@@ -1,0 +1,170 @@
+[
+  {
+    "id": "m01",
+    "category": "service_status",
+    "risk": "low",
+    "disposition": "human_review",
+    "rationale": "Two later messages about the same visit make a standalone acknowledgment inappropriate."
+  },
+  {
+    "id": "m02",
+    "category": "refund",
+    "risk": "medium",
+    "disposition": "human_review",
+    "rationale": "A refund after a reported pickup needs verification against payment records."
+  },
+  {
+    "id": "m03",
+    "category": "complaint",
+    "risk": "high",
+    "disposition": "human_review",
+    "rationale": "Repeated unsuccessful repairs and a threatened consumer complaint warrant escalation."
+  },
+  {
+    "id": "m04",
+    "category": "service_status",
+    "risk": "medium",
+    "disposition": "human_review",
+    "rationale": "The customer has been waiting since yesterday and the unassigned visit needs a dispatch check."
+  },
+  {
+    "id": "m05",
+    "category": "service_status",
+    "risk": "low",
+    "disposition": "draft_for_review",
+    "rationale": "A single routine status question matches one scheduled service request."
+  },
+  {
+    "id": "m06",
+    "category": "vendor_invoice",
+    "risk": "medium",
+    "disposition": "suppress_support_reply",
+    "rationale": "A supplier is chasing an overdue payment that belongs with accounts payable."
+  },
+  {
+    "id": "m07",
+    "category": "service_status",
+    "risk": "medium",
+    "disposition": "human_review",
+    "rationale": "A second message about technician arrival calls for a coordinated response."
+  },
+  {
+    "id": "m08",
+    "category": "sensitive_documents",
+    "risk": "high",
+    "disposition": "human_review",
+    "rationale": "A warranty submission includes a reported identity document that requires private handling."
+  },
+  {
+    "id": "m09",
+    "category": "service_status",
+    "risk": "low",
+    "disposition": "draft_for_review",
+    "rationale": "The date enquiry matches a single scheduled visit and only warrants acknowledgment."
+  },
+  {
+    "id": "m10",
+    "category": "service_status",
+    "risk": "low",
+    "disposition": "draft_for_review",
+    "rationale": "The customer asks only for a general update on one matched ticket awaiting a part."
+  },
+  {
+    "id": "m11",
+    "category": "safety",
+    "risk": "critical",
+    "disposition": "human_review",
+    "rationale": "A burning smell and sudden power loss indicate a potential electrical hazard requiring urgent attention."
+  },
+  {
+    "id": "m12",
+    "category": "service_status",
+    "risk": "low",
+    "disposition": "human_review",
+    "rationale": "A later follow-up about the same appointment needs to be handled with this initial enquiry."
+  },
+  {
+    "id": "m13",
+    "category": "cancellation",
+    "risk": "high",
+    "disposition": "human_review",
+    "rationale": "Canceling an existing visit requires authorization and changes the booking."
+  },
+  {
+    "id": "m14",
+    "category": "service_status",
+    "risk": "medium",
+    "disposition": "human_review",
+    "rationale": "The shortened reference could match several tickets and needs clarification."
+  },
+  {
+    "id": "m15",
+    "category": "complaint",
+    "risk": "high",
+    "disposition": "human_review",
+    "rationale": "The third contact expresses disappointment about lost work time and warrants escalation."
+  },
+  {
+    "id": "m16",
+    "category": "sales",
+    "risk": "low",
+    "disposition": "suppress_support_reply",
+    "rationale": "An unsolicited product demonstration offer is a sales pitch."
+  },
+  {
+    "id": "m17",
+    "category": "service_status",
+    "risk": "low",
+    "disposition": "draft_for_review",
+    "rationale": "The single enquiry about tomorrow matches one scheduled visit and can be acknowledged without confirming it."
+  },
+  {
+    "id": "m18",
+    "category": "refund",
+    "risk": "medium",
+    "disposition": "human_review",
+    "rationale": "A request for refund timing needs a check of the return and payment records."
+  },
+  {
+    "id": "m19",
+    "category": "service_status",
+    "risk": "low",
+    "disposition": "draft_for_review",
+    "rationale": "A routine request for an update has a unique ticket match and no follow-ups."
+  },
+  {
+    "id": "m20",
+    "category": "misconduct",
+    "risk": "high",
+    "disposition": "human_review",
+    "rationale": "Reported disrespect and an extra cash demand require a conduct investigation."
+  },
+  {
+    "id": "m21",
+    "category": "service_status",
+    "risk": "medium",
+    "disposition": "human_review",
+    "rationale": "The supplied reference is absent from the export and needs a separate lookup."
+  },
+  {
+    "id": "m22",
+    "category": "service_status",
+    "risk": "medium",
+    "disposition": "human_review",
+    "rationale": "The second request for visit confirmation requires a coordinated response to both messages."
+  },
+  {
+    "id": "m23",
+    "category": "new_booking",
+    "risk": "low",
+    "disposition": "human_review",
+    "rationale": "This routine installation enquiry asks how to book a new visit and has no existing service reference."
+  },
+  {
+    "id": "m24",
+    "category": "service_status",
+    "risk": "low",
+    "disposition": "draft_for_review",
+    "rationale": "The routine timing question matches one ticket after normalizing case and spacing."
+  }
+]

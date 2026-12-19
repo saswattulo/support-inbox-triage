@@ -83,6 +83,7 @@
     "reason": "Dissatisfaction, repeat service failure or dispute.",
     "action": "Escalate to a supervisor to review the service history and arrange a personal follow-up.",
     "flags": [
+      "Contact details in message text. Check privacy before replying.",
       "Sensitive request"
     ],
     "contactHistory": null,
@@ -108,18 +109,20 @@
     "intents": [
       "service_status"
     ],
-    "risk": "low",
-    "queue": "Service desk",
+    "risk": "medium",
+    "queue": "Dispatch",
     "reason": "Enquiry about service progress or the timing of a visit.",
-    "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": [],
+    "action": "Verify the requester and check the live assignment with dispatch. Do not promise an arrival time.",
+    "flags": [
+      "Ask dispatch to check the current assignment before replying."
+    ],
     "contactHistory": null,
     "reviewTogether": false,
-    "draft": "Maaf kijiye, aapko update ke liye intezaar karna pada. Visit ka time batane se pehle humein aapki pehchaan verify karke schedule check karna hoga.",
-    "draftSource": "template",
-    "disposition": "draft_for_review",
-    "requiresApproval": true,
-    "replyReason": "Acknowledgment only. Verify the requester and live record before sharing details."
+    "disposition": "human_review",
+    "replyReason": "Review the risk flags before responding.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 5,

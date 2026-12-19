@@ -1,6 +1,6 @@
 'use strict'
 
-const {matchInbox} = require('./matching')
+const {matchInbox, canonical} = require('./matching')
 const {classify} = require('./classifier')
 const {contactHistory} = require('./contact-history')
 
@@ -14,7 +14,7 @@ const serviceChecks = {
 
 // Context can raise the risk assigned from the message. It cannot clear a warning
 // or replace the primary action for a safety, privacy or conduct report.
-function assess(match, message) {
+function assess(match, message, unassigned) {
   const decision = classify(message?.subject, message?.body)
   const flags = [...decision.flags]
   let {risk, action, queue} = decision
@@ -28,6 +28,13 @@ function assess(match, message) {
     flags.push('Service reference needs verification.')
     action = serviceChecks[match.matchState]
     if (risk === 'low') risk = 'medium'
+  }
+
+  if (decision.category === 'service_status' && match.matchState === 'exact' && unassigned.has(match.reference)) {
+    flags.push('Ask dispatch to check the current assignment before replying.')
+    if (risk === 'low') risk = 'medium'
+    queue = 'Dispatch'
+    action = 'Verify the requester and check the live assignment with dispatch. Do not promise an arrival time.'
   }
 
   // A sales pitch or invoice can share a message with a service question.
@@ -81,8 +88,12 @@ function withHistory(decision, history) {
 function processInbox(data) {
   // Align by position even if a message ID is absent or repeated.
   const matches = matchInbox(data)
+  // Use the historical state only to require a live check. Keep it out of drafts.
+  const unassigned = new Set(data.open_tickets_export.tickets
+    .filter(record => typeof record.status === 'string' && record.status.trim().toLowerCase() === 'unassigned')
+    .map(record => canonical(record.ticket)))
   const histories = contactHistory(matches, data.inbox)
-  return matches.map((match, index) => withHistory(assess(match, data.inbox[index]), histories[index]))
+  return matches.map((match, index) => withHistory(assess(match, data.inbox[index], unassigned), histories[index]))
 }
 
 module.exports = {processInbox}

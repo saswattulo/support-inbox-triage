@@ -7,8 +7,11 @@ const rules = [
     category: 'safety', risk: 'critical', queue: 'Product safety',
     patterns: [
       /\b(?:burning|burnt|smokes?|smoking|flames?|fire|sparks?|sparking|shock(?:s|ed|ing)?|electrocut\w*|explos\w*|explod\w*|overheat\w*|short circuit)\b/,
-      /\b(?:gas leak\w*|leaking gas|smell(?:s|ed|ing)? (?:(?:of|like) )?gas|gas smell|unsafe|safe to use|danger\w*|injur\w*|emergency)\b/,
-      /\b(?:(?:jalne|gas) ki (?:badbu|boo|smell)|dhua+n?|aag|chingaari|current (?:aa raha|laga))\b/
+      /\b(?:gas (?:is |was |has been )?leak\w*|leaking gas|smell(?:s|ed|ing)? (?:(?:of|like) )?gas|gas smell|unsafe|safe to use|danger\w*|injur\w*|emergency)\b/,
+      /\b(?:water|wet|leak\w*).{0,50}\b(?:socket|outlet|power strip|wiring|electric(?:al)? panel)\b/,
+      /\b(?:cord|cable|wire|wiring|plug|socket|insulation).{0,30}\b(?:melt\w*|charred|scorch\w*)\b/,
+      /\b(?:breaker (?:has |keeps )?trip\w*|tripp?\w* (?:the )?breaker|exposed wir\w*|gas (?:ki )?leak)\b/,
+      /\b(?:(?:jalne|gas) ki (?:badbu|boo|smell)|dhua+n?|aag|chingaari|current (?:aa raha|laga|maa?r raha|lag raha))\b/
     ],
     reason: 'Possible appliance hazard or injury.',
     action: 'Escalate immediately to the safety lead. Follow the emergency process and avoid automated troubleshooting.'
@@ -52,7 +55,7 @@ const rules = [
   {
     category: 'cancellation', risk: 'high', queue: 'Dispatch',
     patterns: [
-      /\b(?:cancel\w*|call off|(?:do not|don['’]t) send (?:a |the )?technician|no longer need (?:the )?(?:service|visit|appointment))\b/
+      /\b(?:cancel\w*|call off|(?:do not|don['’]t) (?:send (?:a |the )?technician|come|visit)|no longer need (?:the )?(?:service|visit|appointment))\b/
     ],
     reason: 'Possible request to cancel service.',
     action: 'Verify identity, intent and dispatch status before any change. Do not confirm cancellation.'
@@ -67,7 +70,7 @@ const rules = [
   },
   {
     category: 'refund', risk: 'medium', queue: 'Returns and refunds',
-    patterns: [/\b(?:refund\w*|money back|reimburse\w*|charged twice|duplicate charge|pais[ae] [wv]a+pas)\b/],
+    patterns: [/\b(?:refund\w*|money back|reimburse\w*|(?:charged|billed|debited) twice|duplicate (?:charge|payment)|pais[ae] [wv]a+pas)\b/],
     reason: 'Refunds and charges require payment records outside the service export.',
     action: 'Verify the order, return and payment records before discussing a refund or timeline.'
   },
@@ -85,6 +88,12 @@ const rules = [
     ],
     reason: 'Request for a new service or installation.',
     action: 'Check eligibility and the booking process before offering any appointment.'
+  },
+  {
+    category: 'repair_request', risk: 'medium', queue: 'Service desk',
+    patterns: [/\b(?:stopped working|no longer works|won['’]t turn on|not working|get (?:it|this) repaired)\b/],
+    reason: 'A reported fault needs service assessment.',
+    action: 'Check the fault and arrange an appropriate service review.'
   },
   {
     category: 'sales', risk: 'low', queue: 'Business enquiries',
@@ -124,6 +133,9 @@ function classify(subject, body) {
   const intents = matches.map(rule => rule.category)
   const flags = []
   const urgent = fields.some(field => /\b(?:urgent(?:ly)?|immediately|asap|outage|breach|hacked)\b/.test(field))
+  if (fields.some(field => /\[phone\]|\b[\w.+-]{1,64}@[\w.-]{1,253}\.\w+\b|\b\d{5}[ -]?\d{5}\b/.test(field))) {
+    flags.push('Contact details in message text. Check privacy before replying.')
+  }
   if (urgent || risk === 'critical') flags.push('Check immediately')
   if (matches.some(rule => rule.risk === 'high' || rule.category === 'refund')) {
     flags.push('Sensitive request')

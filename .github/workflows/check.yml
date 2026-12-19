@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --test
+      - run: node evaluate.js
       - run: node --check app.js
       - run: node triage.js demo.json > /dev/null
       - name: Reproduce all 24 ticket matching decisions

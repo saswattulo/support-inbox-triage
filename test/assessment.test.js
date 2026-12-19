@@ -6,8 +6,8 @@ const sample = require('../client-inbox.json')
 
 // Primary concerns assigned from the emails, independent of the implementation.
 const labels = [
-  ['service_status', 'low', ['m01', 'm04', 'm05', 'm09', 'm10', 'm12', 'm17', 'm19', 'm24']],
-  ['service_status', 'medium', ['m07', 'm14', 'm21', 'm22']],
+  ['service_status', 'low', ['m01', 'm05', 'm09', 'm10', 'm12', 'm17', 'm19', 'm24']],
+  ['service_status', 'medium', ['m04', 'm07', 'm14', 'm21', 'm22']],
   ['refund', 'medium', ['m02', 'm18']],
   ['complaint', 'high', ['m03', 'm15']],
   ['vendor_invoice', 'medium', ['m06']],

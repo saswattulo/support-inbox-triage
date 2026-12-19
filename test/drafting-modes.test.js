@@ -17,13 +17,13 @@ test('the CLI accepts the explicit OpenAI mode and reports fallback without cred
   assert.match(output.stderr, /missing/)
   const rows = JSON.parse(output.stdout)
   assert.equal(rows.length, 24)
-  assert.equal(rows.filter(r => r.draftSource === 'template_fallback').length, 7)
+  assert.equal(rows.filter(r => r.draftSource === 'template_fallback').length, 6)
   assert.ok(rows.every(r => !r.autoSend))
   assert.equal(run('--openai', '--local').status, 1)
   assert.equal(run('--unknown').status, 1)
 })
 
-test('loopback drafting reuses four generic briefs without sending original data', async () => {
+test('loopback drafting reuses three generic briefs without sending original data', async () => {
   let requests = 0
   const generate = createLocalDrafter({fetchImpl: async (url, options) => {
     requests++
@@ -37,8 +37,8 @@ test('loopback drafting reuses four generic briefs without sending original data
     return {ok: true, json: async () => ({choices: [{finish_reason: 'stop', message: {content}}]})}
   }})
   const rows = await draftInbox(sample, {generate})
-  assert.equal(requests, 4)
-  assert.equal(rows.filter(row => row.draftSource === 'llm').length, 7)
+  assert.equal(requests, 3)
+  assert.equal(rows.filter(row => row.draftSource === 'llm').length, 6)
 })
 
 test('partial contact information, missing subjects and inconsistent records block drafting', async () => {

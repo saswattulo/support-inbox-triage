@@ -20,11 +20,13 @@ function referencesIn(message) {
   // Scan fields separately to avoid joining a subject ending in SR to a numeric body.
   for (const field of [message.subject, message.body]) {
     if (typeof field !== 'string') continue
-    const pattern = /(?<![\p{L}\p{N}_])sr(?:[ \t]*-[ \t]*|[ \t]+(?=\d)|(?=\d))[\p{L}\p{N}_-]*/giu
-    for (const match of field.matchAll(pattern)) {
-      const suffix = field.slice(match.index + match[0].length)
+    // Do not link a requester using a number that appears only in quoted mail.
+    const current = field.split(/^(?:[ \t]*>|[ \t]*On .{1,250} wrote:|[ \t]*-+\s*Original Message\s*-+)/im, 1)[0]
+    const pattern = /(?<![\p{L}\p{N}_])sr(?:[ \t]*[\p{Pd}#−][ \t]*|[ \t]+(?=\d)|(?=\d))[\p{L}\p{N}_-]*/giu
+    for (const match of current.matchAll(pattern)) {
+      const suffix = current.slice(match.index + match[0].length)
       // Reject compound numbers such as SR-12345/6 and SR-12345.6.
-      if (/^[./]\d/.test(suffix)) malformed = true
+      if (/^[ \t]*[./][ \t]*\d/.test(suffix)) malformed = true
       else add(match[0])
     }
   }
@@ -53,6 +55,12 @@ function contact(value) {
   return /^[^\s<>@,;]+@[^\s<>@,;]+$/.test(address) ? address.toLowerCase() : false
 }
 
+function consistentContact(...values) {
+  const contacts = new Set(values.map(contact).filter(value => value !== null))
+  if (contacts.size > 1) return false
+  return contacts.values().next().value ?? null
+}
+
 function resolve(message, index, issues) {
   const {references, malformed} = referencesIn(message)
   if (references.size > 1 || (malformed && references.size)) {
@@ -70,8 +78,8 @@ function resolve(message, index, issues) {
     return {matchState: 'ambiguous'}
   }
 
-  const sender = contact(message.from ?? message.sender)
-  const owner = contact(record.customer_email ?? record.contact)
+  const sender = consistentContact(message.from, message.sender)
+  const owner = consistentContact(record.customer_email, record.contact)
   if (sender === false || owner === false) {
     issues.push('invalid_contact')
     return {matchState: 'mismatch'}
@@ -86,7 +94,7 @@ function resolve(message, index, issues) {
 // Fall back to row numbers for unsafe values such as pasted email addresses.
 function safeId(value) {
   return typeof value === 'string' && /^[a-z][a-z0-9_.-]{0,63}$/i.test(value)
-    && !/\d{9}/.test(value) ? value : null
+    && !/\d{9}/.test(value.replace(/[_.-]/g, '')) ? value : null
 }
 
 function matchInbox(data) {
@@ -117,6 +125,6 @@ function matchInbox(data) {
   })
 }
 
-module.exports = {matchInbox}
+module.exports = {matchInbox, canonical}
 
 if (require.main === module) require('./run-cli').runCli(matchInbox, 'Matching')

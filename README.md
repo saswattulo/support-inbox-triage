@@ -1,6 +1,6 @@
 # Support inbox triage
 
-[Open the interactive preview](https://raw.githack.com/saswattulo/support-inbox-triage/main/index.html) · [Client note](CLIENT.md) · [Implementation plan](PLAN.md) · [Test runs](https://github.com/saswattulo/support-inbox-triage/actions)
+[Evaluation and weekly costs](EVALUATION.md) · [Five-message demo](https://raw.githack.com/saswattulo/support-inbox-triage/main/index.html) · [Client note](CLIENT.md) · [Implementation plan](PLAN.md) · [Test runs](https://github.com/saswattulo/support-inbox-triage/actions)
 
 ## Assess the 24-message inbox
 
@@ -17,8 +17,8 @@ The default command suggests which team should review each message and why, and 
 | --- | ---: | --- |
 | Critical | 1 | m11 reports a burning microwave. Contact the safety lead immediately, even without a service number. |
 | High | 5 | Investigate complaints m03 and m15, protect the identity document in m08, verify the cancellation request in m13 and investigate the cash allegation in m20. |
-| Medium | 8 | Check possible follow-ups m07 and m22, two refunds, a supplier invoice, two unresolved service references and an installation request. |
-| Low | 10 | Review nine routine service enquiries and one sales proposal. No requester has been verified. |
+| Medium | 9 | Check dispatch for m04, possible follow-ups m07 and m22, two refunds, a supplier invoice, two unresolved service references and an installation request. |
+| Low | 9 | Review eight routine service enquiries and one sales proposal. No requester has been verified. |
 
 ### Check related messages before replying
 
@@ -42,11 +42,11 @@ The pilot uses a provisional rule for service status questions. The first keeps 
 
 ## Prepare acknowledgments for review
 
-[All 24 decisions and offline drafts](results.json) · [Seven drafts from the local model run](llm-drafts.json)
+[All 24 decisions and offline drafts](results.json) · [Six drafts from the local model run](llm-drafts.json)
 
-The prototype proposes seven acknowledgments, holds 15 messages for individual review and suggests skipping a customer support reply for the supplier invoice and sales pitch. Even those two messages stay in the report for review. Nothing is sent or automatically archived.
+The prototype proposes six acknowledgments, holds 16 messages for individual review and suggests skipping a customer support reply for the supplier invoice and sales pitch. Even those two messages stay in the report for review. Nothing is sent or automatically archived.
 
-The [drafting policy](drafting.js) runs after classification, reference checks and repeat-contact grouping. Only an isolated, low-risk service enquiry with one exact reference, one intent and no conflicting information qualifies. The Kelvin export has no contact fields. A draft can acknowledge a question without disclosing anything about a ticket. One-sided contact information, mixed requests and related messages stay with a human.
+The [drafting policy](drafting.js) runs after classification, reference checks and repeat-contact grouping. Only an isolated, low-risk service enquiry with one exact reference, one intent and no conflicting information qualifies. Unassigned visits require dispatch review. The Kelvin export has no contact fields. A draft can acknowledge a question without disclosing anything about a ticket. One-sided contact information, mixed requests and related messages stay with a human.
 
 **What the model does.** Local code derives language (English or Hinglish), topic (status or visit) and tone (neutral or waiting). An optional language model composes two sentences by choosing an opening and a closing from the [permitted phrases](reply-phrases.js). This vocabulary is a proposed starting point for the support lead to review. Neither adapter receives the email, customer identifiers, ticket number, service data or attachments. No model controls eligibility, priority or sending.
 
@@ -66,9 +66,9 @@ In another terminal, run this from the repository.
 node triage.js client-inbox.json --local
 ```
 
-Four distinct briefs covered the seven eligible messages. The batch reused the response for identical briefs. In the recorded run the model picked the same sentences as the offline templates for every draft. This sample does not demonstrate any benefit from the additional model calls. The offline path remains the default.
+Three distinct briefs covered the six eligible messages. The batch reused the response for identical briefs. In the recorded run the model picked the same sentences as the offline templates for every draft. This sample does not demonstrate any benefit from the additional model calls. The offline path remains the default.
 
-**OpenAI.** Set `OPENAI_API_KEY` through your environment or secret manager. Keep the key out of files, browser code, shell arguments and Git. The following command uses the Responses API with `gpt-4.1-mini` and `store: false`. This mode sends only the labels and permitted phrases described above to OpenAI. Requests may incur charges. The adapter was tested with mocked responses. No live OpenAI call was made.
+**OpenAI.** Set `OPENAI_API_KEY` through your environment or secret manager. Keep the key out of files, browser code, shell arguments and Git. The following command uses the Responses API with `gpt-4.1-mini` and `store: false`. This mode sends only the labels and permitted phrases described above to OpenAI. Requests may incur charges. The adapter was tested with mocked responses. No live OpenAI call was made. Check the [model shutdown schedule](https://developers.openai.com/api/docs/deprecations) before use.
 
 ```sh
 node triage.js client-inbox.json --openai
@@ -97,7 +97,7 @@ node matching.js client-inbox.json
 
 **What a match proves.** The export contains 13 unique tickets, including two marked closed. No message has a sender address and no ticket has a customer address. An exact match only connects a number to the snapshot. Every result has `identityVerified: false` and `autoSend: false`. The report omits message text, contact details, products, dates and ticket status. Treat message IDs and ticket numbers as internal identifiers.
 
-**Input contract.** The command expects `inbox` and `open_tickets_export.tickets` arrays. It checks subject, body and optional ticket fields for SR followed by a hyphen or spaces and exactly five digits, as observed in this export. The matching is case insensitive. It makes no guesses about shorter numbers. It can pick up quoted text and cannot tell whether two people quoting the same number are related.
+**Input contract.** The command expects `inbox` and `open_tickets_export.tickets` arrays. It checks subject, body and optional ticket fields for SR followed by a hyphen or spaces and exactly five digits, as observed in this export. The matching is case insensitive. It makes no guesses about shorter numbers. It ignores common mail quote markers but can still pick up unmarked quoted text and cannot tell whether two people quoting the same number are related.
 
 The report keeps one row per inbox position. Missing content, repeated IDs and unusable rows produce issues. Invalid JSON, missing arrays and invalid ticket keys fail the batch with a nonzero exit code. The standalone matcher does not validate visit schedules or assess the urgency of a message. A missing reference can still be an emergency.
 

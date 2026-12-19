@@ -4,12 +4,12 @@ const {draftInbox} = require('../drafting')
 const {processInbox} = require('../assessment')
 const sample = require('../client-inbox.json')
 
-const eligible = ['m04', 'm05', 'm09', 'm10', 'm17', 'm19', 'm24']
+const eligible = ['m05', 'm09', 'm10', 'm17', 'm19', 'm24']
 const suppressed = ['m06', 'm16']
 const status = sample.inbox.find(row => row.id === 'm05')
 const firstChoice = brief => brief.openings[0] + ' ' + brief.closings[0]
 
-test('default drafting preserves all 24 assessments and prepares only seven reviewable replies', async () => {
+test('default drafting preserves all 24 assessments and prepares only six reviewable replies', async () => {
   const assessments = processInbox(sample)
   const rows = await draftInbox(sample)
   assert.equal(rows.length, 24)
@@ -83,7 +83,7 @@ test('generator receives only constrained choices and can supply a review draft 
     assert.doesNotMatch(JSON.stringify(brief), /SR[- ]\d|KH-|2026-|@|Aadhaar|\bmy fridge\b|\bSplit AC\b|\bunassigned\b/i)
   }
   for (const row of rows.filter(row => eligible.includes(row.id))) {
-    const language = ['m04', 'm24'].includes(row.id) ? 'Hinglish' : 'English'
+    const language = row.id === 'm24' ? 'Hinglish' : 'English'
     assert.ok(briefs.some(brief => brief.language === language && firstChoice(brief) === row.draft), row.id)
     assert.equal(row.draftSource, 'llm')
     assert.equal(row.requiresApproval, true)
