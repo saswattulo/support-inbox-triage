@@ -1,0 +1,266 @@
+[
+  {
+    "row": 1,
+    "id": "m01",
+    "reference": "SR-40112",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 2,
+    "id": "m02",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing"
+  },
+  {
+    "row": 3,
+    "id": "m03",
+    "reference": "SR-39877",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 4,
+    "id": "m04",
+    "reference": "SR-40130",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 5,
+    "id": "m05",
+    "reference": "SR-40087",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 6,
+    "id": "m06",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing"
+  },
+  {
+    "row": 7,
+    "id": "m07",
+    "reference": "SR-40112",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 8,
+    "id": "m08",
+    "reference": "SR-40141",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 9,
+    "id": "m09",
+    "reference": "SR-40155",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 10,
+    "id": "m10",
+    "reference": "SR-40102",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 11,
+    "id": "m11",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing"
+  },
+  {
+    "row": 12,
+    "id": "m12",
+    "reference": "SR-40099",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 13,
+    "id": "m13",
+    "reference": "SR-40126",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 14,
+    "id": "m14",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "invalid"
+  },
+  {
+    "row": 15,
+    "id": "m15",
+    "reference": "SR-40112",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 16,
+    "id": "m16",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing"
+  },
+  {
+    "row": 17,
+    "id": "m17",
+    "reference": "SR-40144",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 18,
+    "id": "m18",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing"
+  },
+  {
+    "row": 19,
+    "id": "m19",
+    "reference": "SR-40118",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 20,
+    "id": "m20",
+    "reference": "SR-40093",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 21,
+    "id": "m21",
+    "reference": "SR-40160",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "unknown"
+  },
+  {
+    "row": 22,
+    "id": "m22",
+    "reference": "SR-40099",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  },
+  {
+    "row": 23,
+    "id": "m23",
+    "reference": null,
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [],
+    "matchState": "missing"
+  },
+  {
+    "row": 24,
+    "id": "m24",
+    "reference": "SR-40133",
+    "identityVerified": false,
+    "autoSend": false,
+    "issues": [
+      "missing_sender",
+      "missing_customer_contact"
+    ],
+    "matchState": "exact"
+  }
+]
