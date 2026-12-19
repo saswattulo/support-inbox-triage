@@ -2,6 +2,7 @@
 
 const {matchInbox} = require('./matching')
 const {classify} = require('./classifier')
+const {contactHistory} = require('./contact-history')
 
 const serviceChecks = {
   missing: 'Request a complete service reference through the approved channel.',
@@ -46,9 +47,42 @@ function assess(match, message) {
   return {...match, ...decision, risk, queue, action, flags}
 }
 
+// The ticket links messages for review, but cannot identify the requester.
+// Only routine status enquiries get a new action. Specialist instructions stand.
+function withHistory(decision, history) {
+  const row = {...decision, contactHistory: history, reviewTogether: history !== null}
+  if (!history) return row
+
+  row.flags = [...decision.flags,
+    'Possible related messages. Check prior replies and verify each requester separately.']
+  if (history.ordering === 'uncertain') {
+    row.flags.push('Message times or IDs do not establish a reliable sequence. Check manually.')
+    if (row.risk === 'low') row.risk = 'medium'
+    return row
+  }
+
+  if (history.position === 1) return row
+  row.flags.push(
+    `Message ${history.position} for this ticket, ${history.minutesSinceFirst} min since the first in this batch.`
+  )
+  if (row.category !== 'service_status') return row
+
+  if (history.position >= 3) {
+    row.risk = 'high'
+    row.queue = 'Service supervisor'
+    row.action = 'Ask a supervisor to check prior responses and live dispatch details before coordinating any follow-up.'
+  } else {
+    if (row.risk === 'low') row.risk = 'medium'
+    row.action = 'Check whether an agent already replied. Verify identity and the live service record before responding.'
+  }
+  return row
+}
+
 function processInbox(data) {
   // Align by position even if a message ID is absent or repeated.
-  return matchInbox(data).map((match, index) => assess(match, data.inbox[index]))
+  const matches = matchInbox(data)
+  const histories = contactHistory(matches, data.inbox)
+  return matches.map((match, index) => withHistory(assess(match, data.inbox[index]), histories[index]))
 }
 
 module.exports = {processInbox}

@@ -17,8 +17,21 @@ This local command suggests which team should review each message and why. It ma
 | --- | ---: | --- |
 | Critical | 1 | m11 reports a burning microwave. Contact the safety lead immediately, even without a service number. |
 | High | 5 | Investigate complaints m03 and m15, protect the identity document in m08, verify the cancellation request in m13 and investigate the cash allegation in m20. |
-| Medium | 6 | Verify two refunds, a supplier invoice, two unresolved service references and an installation request. |
-| Low | 12 | Review 11 routine service enquiries and one sales proposal. No requester has been verified. |
+| Medium | 8 | Check possible follow-ups m07 and m22, two refunds, a supplier invoice, two unresolved service references and an installation request. |
+| Low | 10 | Review nine routine service enquiries and one sales proposal. No requester has been verified. |
+
+### Check related messages before replying
+
+When `reviewTogether` is true, look up the other rows with the same `reference`. Check the live ticket and prior responses, then verify each requester separately. The export lacks sender addresses, thread IDs and outbound messages. The flags help agents avoid overlapping replies. They cannot prove a customer is still waiting or prevent a duplicate send.
+
+| Ticket | Messages in arrival order | Time between messages | Review recommendation |
+| --- | --- | --- | --- |
+| SR-40112 | m01 → m07 → m15 | 99 min, then 161 min | Check for an earlier answer at m07. Take m15 to a supervisor because it also reports dissatisfaction. |
+| SR-40099 | m12 → m22 | 256 min | Check whether the first scheduling question has already been answered. |
+
+[Contact history](contact-history.js) groups exact ticket matches within one input batch. It preserves every row in input order. For groups, `contactHistory` records the count, chronological position, previous input row and whole minutes since the first and previous messages. Timestamps must include a UTC offset or Z. Missing or duplicate message IDs, invalid times or ties make the sequence uncertain. These groups get at least medium review without an invented order or time gap.
+
+The pilot uses a provisional rule for service status questions. The first keeps its original priority. The second message on that ticket gets at least medium review. The third or later goes to a supervisor at high priority. The count includes all exact mentions of the ticket. Specialist actions such as the safety response remain in place. Confirm these thresholds with the support lead before operational use. The batch has no memory across runs.
 
 ### How to read the report
 

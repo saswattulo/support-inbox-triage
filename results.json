@@ -18,7 +18,18 @@
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
     "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "flags": [
+      "Possible related messages. Check prior replies and verify each requester separately."
+    ],
+    "contactHistory": {
+      "count": 3,
+      "position": 1,
+      "previousRow": null,
+      "minutesSincePrevious": null,
+      "minutesSinceFirst": 0,
+      "ordering": "chronological"
+    },
+    "reviewTogether": true
   },
   {
     "row": 2,
@@ -38,7 +49,9 @@
     "action": "Verify the order, return and payment records before discussing a refund or timeline.",
     "flags": [
       "Sensitive request"
-    ]
+    ],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 3,
@@ -61,7 +74,9 @@
     "action": "Escalate to a supervisor to review the service history and arrange a personal follow-up.",
     "flags": [
       "Sensitive request"
-    ]
+    ],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 4,
@@ -82,7 +97,9 @@
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
     "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 5,
@@ -103,7 +120,9 @@
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
     "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 6,
@@ -121,7 +140,9 @@
     "queue": "Accounts payable",
     "reason": "Likely supplier payment correspondence.",
     "action": "Request independent invoice verification. Suppress customer support replies.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 7,
@@ -138,11 +159,23 @@
     "intents": [
       "service_status"
     ],
-    "risk": "low",
+    "risk": "medium",
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
-    "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "action": "Check whether an agent already replied. Verify identity and the live service record before responding.",
+    "flags": [
+      "Possible related messages. Check prior replies and verify each requester separately.",
+      "Message 2 for this ticket, 99 min since the first in this batch."
+    ],
+    "contactHistory": {
+      "count": 3,
+      "position": 2,
+      "previousRow": 1,
+      "minutesSincePrevious": 99,
+      "minutesSinceFirst": 99,
+      "ordering": "chronological"
+    },
+    "reviewTogether": true
   },
   {
     "row": 8,
@@ -165,7 +198,9 @@
     "action": "Restrict access and use the secure document process. Do not forward or repeat personal data.",
     "flags": [
       "Sensitive request"
-    ]
+    ],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 9,
@@ -186,7 +221,9 @@
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
     "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 10,
@@ -207,7 +244,9 @@
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
     "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 11,
@@ -227,7 +266,9 @@
     "action": "Escalate immediately to the safety lead. Follow the emergency process and avoid automated troubleshooting.",
     "flags": [
       "Check immediately"
-    ]
+    ],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 12,
@@ -248,7 +289,18 @@
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
     "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "flags": [
+      "Possible related messages. Check prior replies and verify each requester separately."
+    ],
+    "contactHistory": {
+      "count": 2,
+      "position": 1,
+      "previousRow": null,
+      "minutesSincePrevious": null,
+      "minutesSinceFirst": 0,
+      "ordering": "chronological"
+    },
+    "reviewTogether": true
   },
   {
     "row": 13,
@@ -271,7 +323,9 @@
     "action": "Verify identity, intent and dispatch status before any change. Do not confirm cancellation.",
     "flags": [
       "Sensitive request"
-    ]
+    ],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 14,
@@ -291,7 +345,9 @@
     "action": "Ask for the complete service reference. Do not guess the missing digits.",
     "flags": [
       "Service reference needs verification."
-    ]
+    ],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 15,
@@ -315,8 +371,19 @@
     "action": "Escalate to a supervisor to review the service history and arrange a personal follow-up.",
     "flags": [
       "Sensitive request",
-      "Enquiry about service progress or the timing of a visit."
-    ]
+      "Enquiry about service progress or the timing of a visit.",
+      "Possible related messages. Check prior replies and verify each requester separately.",
+      "Message 3 for this ticket, 260 min since the first in this batch."
+    ],
+    "contactHistory": {
+      "count": 3,
+      "position": 3,
+      "previousRow": 7,
+      "minutesSincePrevious": 161,
+      "minutesSinceFirst": 260,
+      "ordering": "chronological"
+    },
+    "reviewTogether": true
   },
   {
     "row": 16,
@@ -334,7 +401,9 @@
     "queue": "Business enquiries",
     "reason": "Likely unsolicited business proposal.",
     "action": "Set aside for business review. Suppress customer support replies.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 17,
@@ -355,7 +424,9 @@
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
     "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 18,
@@ -375,7 +446,9 @@
     "action": "Verify the order, return and payment records before discussing a refund or timeline.",
     "flags": [
       "Sensitive request"
-    ]
+    ],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 19,
@@ -396,7 +469,9 @@
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
     "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 20,
@@ -419,7 +494,9 @@
     "action": "Escalate privately to a supervisor to investigate the conduct and any payment allegation.",
     "flags": [
       "Sensitive request"
-    ]
+    ],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 21,
@@ -439,7 +516,9 @@
     "action": "Check the live service system before drawing conclusions from the export.",
     "flags": [
       "Service reference needs verification."
-    ]
+    ],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 22,
@@ -456,11 +535,23 @@
     "intents": [
       "service_status"
     ],
-    "risk": "low",
+    "risk": "medium",
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
-    "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "action": "Check whether an agent already replied. Verify identity and the live service record before responding.",
+    "flags": [
+      "Possible related messages. Check prior replies and verify each requester separately.",
+      "Message 2 for this ticket, 256 min since the first in this batch."
+    ],
+    "contactHistory": {
+      "count": 2,
+      "position": 2,
+      "previousRow": 12,
+      "minutesSincePrevious": 256,
+      "minutesSinceFirst": 256,
+      "ordering": "chronological"
+    },
+    "reviewTogether": true
   },
   {
     "row": 23,
@@ -478,7 +569,9 @@
     "queue": "Bookings",
     "reason": "Request for a new service or installation.",
     "action": "Check eligibility and the booking process before offering any appointment.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   },
   {
     "row": 24,
@@ -499,6 +592,8 @@
     "queue": "Service desk",
     "reason": "Enquiry about service progress or the timing of a visit.",
     "action": "Verify the requester and current dispatch record before sharing details.",
-    "flags": []
+    "flags": [],
+    "contactHistory": null,
+    "reviewTogether": false
   }
 ]

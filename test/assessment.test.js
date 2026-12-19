@@ -6,8 +6,8 @@ const sample = require('../client-inbox.json')
 
 // Primary concerns assigned from the emails, independent of the implementation.
 const labels = [
-  ['service_status', 'low', ['m01', 'm04', 'm05', 'm07', 'm09', 'm10', 'm12', 'm17', 'm19', 'm22', 'm24']],
-  ['service_status', 'medium', ['m14', 'm21']],
+  ['service_status', 'low', ['m01', 'm04', 'm05', 'm09', 'm10', 'm12', 'm17', 'm19', 'm24']],
+  ['service_status', 'medium', ['m07', 'm14', 'm21', 'm22']],
   ['refund', 'medium', ['m02', 'm18']],
   ['complaint', 'high', ['m03', 'm15']],
   ['vendor_invoice', 'medium', ['m06']],
@@ -32,11 +32,7 @@ test('all 24 customer, vendor and sales messages receive the expected primary co
   for (const row of rows) {
     const expected = cases.get(row.id)
     assert.equal(row.category, expected.category, row.id)
-    if (expected.category === 'service_status' && expected.risk === 'medium') {
-      assert.ok(['medium', 'high'].includes(row.risk), row.id + ' has no usable ticket')
-    } else {
-      assert.equal(row.risk, expected.risk, row.id)
-    }
+    assert.equal(row.risk, expected.risk, row.id)
   }
 })
 
