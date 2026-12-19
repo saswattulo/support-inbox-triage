@@ -11,7 +11,7 @@ Prepare safe acknowledgments for routine questions and show agents where to inve
 | 3. Follow-ups | [Contact history](contact-history.js) | Two possible groups across five messages. No rows merged. |
 | 4. Assisted replies | [Drafting policy](drafting.js) and [results](results.json) | Six acknowledgments, 16 manual reviews and two business messages. Optional local Qwen and hosted OpenAI adapters. |
 | 5. Verification | [Evaluation](EVALUATION.md) and [benchmark](benchmark.js) | Reproduce with `node --test`, `node evaluate.js` and `node benchmark.js`. Review the remaining judgment call with the team. |
-| 6. Review dashboard | Browser queue, original message, ticket evidence, suggested action, editable draft, correction and export | Test all 24 rows, mobile and desktop navigation, persistence, export and evaluation figures before release. |
+| 6. Review dashboard (done) | Browser queue, original message, ticket evidence, suggested action, editable draft, correction and export | Test all 24 rows, mobile and desktop navigation, persistence, export and evaluation figures before release. |
 | 7. Public demo | Static hosting and a verified link in the README | Publish only the fictional sample after approval. Open the link signed out, verify its data and repeat the review and download flow. |
 
 [Architecture and data boundaries](ARCHITECTURE.md) · [Client note](CLIENT.md)

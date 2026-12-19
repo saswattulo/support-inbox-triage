@@ -10,6 +10,8 @@ jobs:
       - run: node --test
       - run: node evaluate.js
       - run: node --check app.js
+      - name: Dashboard loads results for every inbox row
+        run: node -e "const i=require('./client-inbox.json').inbox,r=require('./results.json');if(i.length!==r.length||r.some((x,k)=>x.id!==i[k].id))process.exit(1)"
       - run: node triage.js demo.json > /dev/null
       - name: Reproduce all 24 ticket matching decisions
         run: |

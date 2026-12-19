@@ -11,7 +11,7 @@ node triage.js client-inbox.json
 node --test
 ```
 
-The default command suggests which team should review each message and why, and prepares acknowledgments when appropriate. It makes no model or network calls. It cannot send email, transfer a case or change a ticket. The dashboard is still a separate demo.
+The default command suggests which team should review each message and why, and prepares acknowledgments when appropriate. It makes no model or network calls. It cannot send email, transfer a case or change a ticket. The [dashboard](index.html) now shows these same 24 results.
 
 | Review risk | Count | What the team should check |
 | --- | ---: | --- |
@@ -101,9 +101,11 @@ node matching.js client-inbox.json
 
 The report keeps one row per inbox position. Missing content, repeated IDs and unusable rows produce issues. Invalid JSON, missing arrays and invalid ticket keys fail the batch with a nonzero exit code. The standalone matcher does not validate visit schedules or assess the urgency of a message. A missing reference can still be an emergency.
 
-## Separate five-message dashboard demo
+## Review dashboard
 
-The prototype uses [demo.json](demo.json) and the earlier [demo results](demo-results.json). It does not yet use the 24-message matching pipeline.
+By default the dashboard loads [client-inbox.json](client-inbox.json) and [results.json](results.json), so it shows the 24-message pipeline output: risk, queue, reason, flags, ticket-match evidence, repeat-contact position, and the proposed acknowledgment (editable, never sent). Rows sort by risk. Filters cover immediate, ticket check, review together, drafts, pending and reviewed. Regenerate `results.json` with `node triage.js client-inbox.json > results.json` after changing rules.
+
+**Open JSON** is the older path. It runs the simple five-message rules from [demo.json](demo.json) in the browser and does not draft replies or use the full pipeline. If the sample files cannot load, the dashboard falls back to that five-message demo.
 
 ### Try it
 
