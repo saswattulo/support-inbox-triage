@@ -53,15 +53,29 @@ function triage(messages,tickets){
 
 if (typeof module !== 'undefined') {
   const {processInbox} = require('./assessment')
-  module.exports = {normalize, triage, processInbox}
+  const {draftInbox} = require('./drafting')
+  module.exports = {normalize, triage, processInbox, draftInbox}
   if (require.main === module) {
-    require('./run-cli').runCli(input => {
+    require('./run-cli').runCli(async (input, mode) => {
       // Preserve the separate demo format for existing users.
       if (input?.emails && !('inbox' in input) && !('open_tickets_export' in input)) {
+        if (mode) throw new TypeError('Drafting requires the Kelvin inbox format.')
         const {messages, tickets} = normalize(input)
         return triage(messages, tickets)
       }
-      return processInbox(input)
-    })
+      let generate
+      if (mode === '--openai') {
+        if (!process.env.OPENAI_API_KEY?.trim()) {
+          console.error('OPENAI_API_KEY is missing. Using local fallback templates.')
+        }
+        generate = require('./openai-draft').createOpenAIDrafter()
+      } else if (mode === '--local') {
+        generate = require('./local-draft').createLocalDrafter()
+      }
+      const rows = await draftInbox(input, {generate})
+      const fallbacks = rows.filter(row => row.draftSource === 'template_fallback').length
+      if (fallbacks) console.error(fallbacks + ' drafts used templates because model output was unavailable or rejected.')
+      return rows
+    }, 'Triage', ['--openai', '--local'])
   }
 }

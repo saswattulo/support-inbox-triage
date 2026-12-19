@@ -11,7 +11,7 @@ node triage.js client-inbox.json
 node --test
 ```
 
-This local command suggests which team should review each message and why. It makes no model or network calls. It cannot send email, transfer a case or change a ticket. The dashboard is still a separate demo.
+The default command suggests which team should review each message and why, and prepares acknowledgments when appropriate. It makes no model or network calls. It cannot send email, transfer a case or change a ticket. The dashboard is still a separate demo.
 
 | Review risk | Count | What the team should check |
 | --- | ---: | --- |
@@ -40,6 +40,42 @@ The pilot uses a provisional rule for service status questions. The first keeps 
 - **Human decision.** Read `reason`, `flags`, `queue` and `action` together. They use fixed text and suggest a next step. `risk` describes the review priority. It gives no permission to share information or send a reply.
 - **Limits.** A keyword rule can overreact to quoted or negated text and miss indirect descriptions, spellings and other languages. It cannot inspect attachments. Tests check the 24 examples and additional cases. They do not estimate performance on future mail. Review every message.
 
+## Prepare acknowledgments for review
+
+[All 24 decisions and offline drafts](results.json) · [Seven drafts from the local model run](llm-drafts.json)
+
+The prototype proposes seven acknowledgments, holds 15 messages for individual review and suggests skipping a customer support reply for the supplier invoice and sales pitch. Even those two messages stay in the report for review. Nothing is sent or automatically archived.
+
+The [drafting policy](drafting.js) runs after classification, reference checks and repeat-contact grouping. Only an isolated, low-risk service enquiry with one exact reference, one intent and no conflicting information qualifies. The Kelvin export has no contact fields. A draft can acknowledge a question without disclosing anything about a ticket. One-sided contact information, mixed requests and related messages stay with a human.
+
+**What the model does.** Local code derives language (English or Hinglish), topic (status or visit) and tone (neutral or waiting). An optional language model composes two sentences by choosing an opening and a closing from the [permitted phrases](reply-phrases.js). This vocabulary is a proposed starting point for the support lead to review. Neither adapter receives the email, customer identifiers, ticket number, service data or attachments. No model controls eligibility, priority or sending.
+
+The validator accepts only exact combinations for that brief. A failed request, refusal, invalid answer or missing API key yields a local acknowledgment marked `template_fallback`. A successful model selection is marked `llm`. The default offline command uses `template`. A withheld draft is `null` with an explanation in `replyReason`. Every result has `autoSend: false`.
+
+### Optional model runs
+
+**Local Qwen.** I tested Qwen2.5-0.5B-Instruct Q4_K_M with [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13523). Download the [GGUF model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf) outside the repository, save it as `model.gguf` and start the local server in that directory.
+
+```sh
+llama-server -m model.gguf --alias support-drafter --host 127.0.0.1 --port 11435 -c 2048 -t 2 -np 1 --no-webui
+```
+
+In another terminal, run this from the repository.
+
+```sh
+node triage.js client-inbox.json --local
+```
+
+Four distinct briefs covered the seven eligible messages. The batch reused the response for identical briefs. In the recorded run the model picked the same sentences as the offline templates for every draft. This sample does not demonstrate any benefit from the additional model calls. The offline path remains the default.
+
+**OpenAI.** Set `OPENAI_API_KEY` through your environment or secret manager. Keep the key out of files, browser code, shell arguments and Git. The following command uses the Responses API with `gpt-4.1-mini` and `store: false`. This mode sends only the labels and permitted phrases described above to OpenAI. Requests may incur charges. The adapter was tested with mocked responses. No live OpenAI call was made.
+
+```sh
+node triage.js client-inbox.json --openai
+```
+
+Both flags are opt-in and mutually exclusive. Check `draftSource` and stderr for fallback warnings. Stop the local server after testing. The model files and API key are unnecessary for the default command or tests.
+
 ## Validate the inbox and find service tickets
 
 To run just the matching step, use the following command.
@@ -63,7 +99,7 @@ node matching.js client-inbox.json
 
 **Input contract.** The command expects `inbox` and `open_tickets_export.tickets` arrays. It checks subject, body and optional ticket fields for SR followed by a hyphen or spaces and exactly five digits, as observed in this export. The matching is case insensitive. It makes no guesses about shorter numbers. It can pick up quoted text and cannot tell whether two people quoting the same number are related.
 
-The report keeps one row per inbox position. Missing content, repeated IDs and unusable rows produce issues. Invalid JSON, missing arrays and invalid ticket keys fail the batch with a nonzero exit code. The matcher does not validate visit schedules or assess the urgency of a message. A missing reference can still be an emergency.
+The report keeps one row per inbox position. Missing content, repeated IDs and unusable rows produce issues. Invalid JSON, missing arrays and invalid ticket keys fail the batch with a nonzero exit code. The standalone matcher does not validate visit schedules or assess the urgency of a message. A missing reference can still be an emergency.
 
 ## Separate five-message dashboard demo
 

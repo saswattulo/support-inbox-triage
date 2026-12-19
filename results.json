@@ -29,7 +29,12 @@
       "minutesSinceFirst": 0,
       "ordering": "chronological"
     },
-    "reviewTogether": true
+    "reviewTogether": true,
+    "disposition": "human_review",
+    "replyReason": "Check related messages and prior replies together.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 2,
@@ -51,7 +56,12 @@
       "Sensitive request"
     ],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "Refunds and charges require payment records outside the service export.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 3,
@@ -76,7 +86,12 @@
       "Sensitive request"
     ],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "Dissatisfaction, repeat service failure or dispute.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 4,
@@ -99,7 +114,12 @@
     "action": "Verify the requester and current dispatch record before sharing details.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "draft": "Maaf kijiye, aapko update ke liye intezaar karna pada. Visit ka time batane se pehle humein aapki pehchaan verify karke schedule check karna hoga.",
+    "draftSource": "template",
+    "disposition": "draft_for_review",
+    "requiresApproval": true,
+    "replyReason": "Acknowledgment only. Verify the requester and live record before sharing details."
   },
   {
     "row": 5,
@@ -122,7 +142,12 @@
     "action": "Verify the requester and current dispatch record before sharing details.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "draft": "Thanks for getting in touch about your service request. Before we share any details, we need to verify your identity and check the latest service record.",
+    "draftSource": "template",
+    "disposition": "draft_for_review",
+    "requiresApproval": true,
+    "replyReason": "Acknowledgment only. Verify the requester and live record before sharing details."
   },
   {
     "row": 6,
@@ -142,7 +167,12 @@
     "action": "Request independent invoice verification. Suppress customer support replies.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "suppress_support_reply",
+    "replyReason": "Non-support correspondence. Check the suggested business queue.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 7,
@@ -175,7 +205,12 @@
       "minutesSinceFirst": 99,
       "ordering": "chronological"
     },
-    "reviewTogether": true
+    "reviewTogether": true,
+    "disposition": "human_review",
+    "replyReason": "Check related messages and prior replies together.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 8,
@@ -200,7 +235,12 @@
       "Sensitive request"
     ],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "Possible identity document or confidential data.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 9,
@@ -223,7 +263,12 @@
     "action": "Verify the requester and current dispatch record before sharing details.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "draft": "Thanks for getting in touch about your service request. We need to verify your identity and check with the service team before confirming a visit time.",
+    "draftSource": "template",
+    "disposition": "draft_for_review",
+    "requiresApproval": true,
+    "replyReason": "Acknowledgment only. Verify the requester and live record before sharing details."
   },
   {
     "row": 10,
@@ -246,7 +291,12 @@
     "action": "Verify the requester and current dispatch record before sharing details.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "draft": "Thanks for getting in touch about your service request. Before we share any details, we need to verify your identity and check the latest service record.",
+    "draftSource": "template",
+    "disposition": "draft_for_review",
+    "requiresApproval": true,
+    "replyReason": "Acknowledgment only. Verify the requester and live record before sharing details."
   },
   {
     "row": 11,
@@ -268,7 +318,12 @@
       "Check immediately"
     ],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "Possible appliance hazard or injury.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 12,
@@ -300,7 +355,12 @@
       "minutesSinceFirst": 0,
       "ordering": "chronological"
     },
-    "reviewTogether": true
+    "reviewTogether": true,
+    "disposition": "human_review",
+    "replyReason": "Check related messages and prior replies together.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 13,
@@ -325,7 +385,12 @@
       "Sensitive request"
     ],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "Possible request to cancel service.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 14,
@@ -347,7 +412,12 @@
       "Service reference needs verification."
     ],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "No unambiguous service ticket match.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 15,
@@ -383,7 +453,12 @@
       "minutesSinceFirst": 260,
       "ordering": "chronological"
     },
-    "reviewTogether": true
+    "reviewTogether": true,
+    "disposition": "human_review",
+    "replyReason": "Check related messages and prior replies together.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 16,
@@ -403,7 +478,12 @@
     "action": "Set aside for business review. Suppress customer support replies.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "suppress_support_reply",
+    "replyReason": "Non-support correspondence. Check the suggested business queue.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 17,
@@ -426,7 +506,12 @@
     "action": "Verify the requester and current dispatch record before sharing details.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "draft": "Thanks for getting in touch about your service request. We need to verify your identity and check with the service team before confirming a visit time.",
+    "draftSource": "template",
+    "disposition": "draft_for_review",
+    "requiresApproval": true,
+    "replyReason": "Acknowledgment only. Verify the requester and live record before sharing details."
   },
   {
     "row": 18,
@@ -448,7 +533,12 @@
       "Sensitive request"
     ],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "Refunds and charges require payment records outside the service export.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 19,
@@ -471,7 +561,12 @@
     "action": "Verify the requester and current dispatch record before sharing details.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "draft": "Thanks for getting in touch about your service request. Before we share any details, we need to verify your identity and check the latest service record.",
+    "draftSource": "template",
+    "disposition": "draft_for_review",
+    "requiresApproval": true,
+    "replyReason": "Acknowledgment only. Verify the requester and live record before sharing details."
   },
   {
     "row": 20,
@@ -496,7 +591,12 @@
       "Sensitive request"
     ],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "Possible staff misconduct or improper payment request.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 21,
@@ -518,7 +618,12 @@
       "Service reference needs verification."
     ],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "No unambiguous service ticket match.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 22,
@@ -551,7 +656,12 @@
       "minutesSinceFirst": 256,
       "ordering": "chronological"
     },
-    "reviewTogether": true
+    "reviewTogether": true,
+    "disposition": "human_review",
+    "replyReason": "Check related messages and prior replies together.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 23,
@@ -571,7 +681,12 @@
     "action": "Check eligibility and the booking process before offering any appointment.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "disposition": "human_review",
+    "replyReason": "Request for a new service or installation.",
+    "draft": null,
+    "draftSource": null,
+    "requiresApproval": true
   },
   {
     "row": 24,
@@ -594,6 +709,11 @@
     "action": "Verify the requester and current dispatch record before sharing details.",
     "flags": [],
     "contactHistory": null,
-    "reviewTogether": false
+    "reviewTogether": false,
+    "draft": "Apni service request ke baare mein likhne ke liye dhanyavaad. Visit ka time batane se pehle humein aapki pehchaan verify karke schedule check karna hoga.",
+    "draftSource": "template",
+    "disposition": "draft_for_review",
+    "requiresApproval": true,
+    "replyReason": "Acknowledgment only. Verify the requester and live record before sharing details."
   }
 ]

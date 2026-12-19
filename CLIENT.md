@@ -1,13 +1,13 @@
-# A proposed Monday pilot for the support team
+# Monday pilot for Kelvin’s support inbox
 
 Hi team,
 
-I’d start Monday with a queue your agents can review before anyone replies. The prototype puts potentially urgent messages first, checks ticket references against the sender’s email, and explains where an agent needs to investigate. Agents can change the suggested action and export their decisions. It has no access to your mailbox and sends nothing.
+I recommend starting Monday with a review queue and keeping an agent responsible for every reply. The prototype reviewed all 24 messages you sent. It prepared seven short acknowledgments, flagged 15 messages for individual handling and set aside a supplier invoice and sales pitch for business review. It has no access to your mailbox and sends nothing.
 
-I’d hold off on automatic replies across the inbox. Someone asking about a neighbour’s appointment could quote a valid ticket number. Even when the email address matches, yesterday’s export could show a visit as scheduled after it was cancelled. An agent should check the live record before sharing details or making a commitment.
+The microwave reported to smell of burning needs immediate attention from your safety lead. A complaint about an extra cash request needs investigation even though the ticket is marked closed. Five emails cite just two service requests. Reviewing those together could save work and help prevent conflicting replies.
 
-The current demo uses five invented examples. Before the pilot, I’ll check all 24 messages in your export with a team lead, focusing on missed urgent cases and incorrect ticket matches. Please bring your escalation contacts, rules for verifying customers and examples of replies your team already approves.
+Sixteen emails mention a ticket in the export, but neither the messages nor the ticket records include email addresses to verify the requester. The export also predates the first email. A ticket number alone cannot tell us who is asking or whether a technician is still due. The drafts acknowledge the question without promising a visit, refund or resolution.
 
-For the first week, keep your normal process in place and compare it with the queue. We’ll review disagreements daily and measure time saved. If the results support it, the first automated message I’d consider is a simple receipt for a new request, with no customer details, promises or deadlines. We’ll need a way to identify automated mail and repeat messages, and a switch to stop sending immediately.
+I would keep the inbox and export out of an external model, especially the identity document details. I tested a local model using only general labels and prewritten sentences. It chose the same wording as the templates on all seven drafts. I recommend starting with the simpler templates.
 
-Thanks
+For the first week, have a lead check the suggested priorities and record corrections alongside your normal process. Track missed safety cases, incorrect ticket links, duplicate replies and handling time. Please share your verification procedure, safety contacts and approved wording. Before considering automatic receipts, we should connect live service records and reply history, test on more days of mail and give your lead an immediate way to stop sending.
