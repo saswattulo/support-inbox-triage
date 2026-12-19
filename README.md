@@ -1,6 +1,6 @@
 # Support inbox triage
 
-[Evaluation and weekly costs](EVALUATION.md) · [Five-message demo](https://raw.githack.com/saswattulo/support-inbox-triage/main/index.html) · [Client note](CLIENT.md) · [Implementation plan](PLAN.md) · [Test runs](https://github.com/saswattulo/support-inbox-triage/actions)
+[Evaluation and weekly costs](EVALUATION.md) · [Five-message demo](https://raw.githack.com/saswattulo/support-inbox-triage/main/index.html) · [Client note](CLIENT.md) · [Implementation plan](PLAN.md) · [Architecture](ARCHITECTURE.md) · [Test runs](https://github.com/saswattulo/support-inbox-triage/actions)
 
 ## Assess the 24-message inbox
 
