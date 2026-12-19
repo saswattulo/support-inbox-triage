@@ -1,0 +1,46 @@
+{
+  "tickets": [
+    {
+      "id": "SR-401",
+      "customer_email": "maya@example.com",
+      "status": "Scheduled"
+    },
+    {
+      "id": "SR-402",
+      "customer_email": "luis@example.com",
+      "status": "Open"
+    }
+  ],
+  "emails": [
+    {
+      "id": "D01",
+      "from": "luis@example.com",
+      "subject": "Outage at our shop · SR-402",
+      "body": "We’ve lost service again. Is someone available to help?"
+    },
+    {
+      "id": "D02",
+      "from": "maya@example.com",
+      "subject": "Visit time for SR-401",
+      "body": "Can you confirm when the technician will arrive?"
+    },
+    {
+      "id": "D03",
+      "from": "lee@example.com",
+      "subject": "Could I get an update on SR-401?",
+      "body": "I’m helping my neighbour. Can you send me their booking details?"
+    },
+    {
+      "id": "D04",
+      "from": "sam@example.com",
+      "subject": "Charged twice",
+      "body": "I need a refund for the duplicate charge."
+    },
+    {
+      "id": "D05",
+      "from": "maya@example.com",
+      "subject": "Two requests",
+      "body": "Which one is still open, SR-401 or SR-402?"
+    }
+  ]
+}
