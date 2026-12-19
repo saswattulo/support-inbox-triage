@@ -1,0 +1,62 @@
+[
+  {
+    "row": 1,
+    "id": "D01",
+    "subject": "Outage at our shop · SR-402",
+    "priority": "Immediate review",
+    "flags": [
+      "Check immediately"
+    ],
+    "match": "Reference and contact match",
+    "ticket": {
+      "id": "SR-402",
+      "status": "Open"
+    },
+    "action": "Route to a specialist"
+  },
+  {
+    "row": 2,
+    "id": "D02",
+    "subject": "Visit time for SR-401",
+    "priority": "Review",
+    "flags": [],
+    "match": "Reference and contact match",
+    "ticket": {
+      "id": "SR-401",
+      "status": "Scheduled"
+    },
+    "action": "Verify current status before replying"
+  },
+  {
+    "row": 3,
+    "id": "D03",
+    "subject": "Could I get an update on SR-401?",
+    "priority": "Review",
+    "flags": [],
+    "match": "Contact mismatch",
+    "ticket": null,
+    "action": "Verify identity and ticket manually"
+  },
+  {
+    "row": 4,
+    "id": "D04",
+    "subject": "Charged twice",
+    "priority": "Review",
+    "flags": [
+      "Sensitive request"
+    ],
+    "match": "No explicit reference",
+    "ticket": null,
+    "action": "Route to a specialist"
+  },
+  {
+    "row": 5,
+    "id": "D05",
+    "subject": "Two requests",
+    "priority": "Review",
+    "flags": [],
+    "match": "Multiple references",
+    "ticket": null,
+    "action": "Verify identity and ticket manually"
+  }
+]
