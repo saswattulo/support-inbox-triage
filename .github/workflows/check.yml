@@ -1,0 +1,22 @@
+name: Check inbox
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test triage.test.js
+      - run: node --check app.js
+      - run: node triage.js demo.json > /dev/null
+      - name: Check sample coverage when supplied
+        if: hashFiles('client-inbox.json') != ''
+        run: |
+          node triage.js client-inbox.json > actual.json
+          node -e "const rows = require('./actual.json'); require('node:assert/strict').equal(rows.length, 24)"
+          if test -f results.json; then diff -u results.json actual.json; fi
+      - name: Check published preview
+        run: |
+          curl --fail --silent --show-error --location --retry 2 "https://raw.githack.com/saswattulo/support-inbox-triage/$GITHUB_SHA/index.html" > preview.html
+          grep -q 'Inbox review' preview.html
